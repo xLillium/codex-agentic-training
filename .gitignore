@@ -1,6 +1,7 @@
 .t3-orch/
 .unlazy/
 .unlazy-hook-state.json
+.vercel/
 node_modules/
 .DS_Store
 *.log
