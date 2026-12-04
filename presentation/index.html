@@ -2159,7 +2159,9 @@ Ne modifie jamais un test pour le faire passer.</pre>
         cur.focus({ preventScroll: true });
       }
     } else {
-      var targetFocus = lastFocusedBeforeOverview && document.contains(lastFocusedBeforeOverview) ? lastFocusedBeforeOverview : btnOverview;
+      var ownerSlide = lastFocusedBeforeOverview && lastFocusedBeforeOverview.closest ? lastFocusedBeforeOverview.closest('.slide') : null;
+      var canRestore = lastFocusedBeforeOverview && document.contains(lastFocusedBeforeOverview) && (!ownerSlide || ownerSlide.classList.contains('active'));
+      var targetFocus = canRestore ? lastFocusedBeforeOverview : btnOverview;
       lastFocusedBeforeOverview = null;
       if (targetFocus && typeof targetFocus.focus === 'function') targetFocus.focus({ preventScroll: true });
     }
