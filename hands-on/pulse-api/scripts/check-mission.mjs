@@ -34,7 +34,7 @@ async function m2() {
   for (const [label, pattern] of [
     ['npm test', /npm test/],
     ['npm run lint', /npm run lint/],
-    ['centime(s)/cents', /cent(?:ime)?s?/i],
+    ['centime(s)/cents', /\b(?:centimes?|cents?)\b/i],
     ['idempotence/idempotency', /idempoten[ct]/i],
   ]) {
     assert.match(normalizedGuide, pattern, `Contrat incomplet dans AGENTS.md (mot-clé manquant : ${label}).`);
@@ -100,7 +100,7 @@ async function m4() {
   const skill = (await document('.agents/skills/security-audit/SKILL.md')).replace(/^\uFEFF/, '').replaceAll('\r\n', '\n');
   const frontmatter = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(skill)?.[1] ?? '';
   assert.match(frontmatter, /^name:[ \t]+(['"]?)security-audit\1[ \t]*$/m, 'Renseigner name: security-audit dans le frontmatter.');
-  assert.match(frontmatter, /^description:[ \t]*(?:[>|][+-]?[ \t]*\n[ \t]+\S|\S.+)$/m, 'Renseigner description dans le frontmatter.');
+  assert.match(frontmatter, /^description:[ \t]*(?:[>|][+-]?[ \t]*\n[ \t]+\S|\S.+$)/m, 'Renseigner description dans le frontmatter.');
   assert.match(await document('src/webhooks.js'), /\btimingSafeEqual\s*\(/, 'Comparer les condensats en temps constant.');
   const rawBody = Buffer.from('{"event":"payment"}');
   const secret = Buffer.alloc(32, 7);
