@@ -137,3 +137,13 @@ Ne laissez pas l'énergie de la formation retomber le lundi matin. Proposez ce j
 | Pourcentage de commits "écrits par Codex" | Taux de régressions / incidents post-merge |
 | Nombre brut de prompts envoyés par dev | Couverture des cas limites & temps moyen de code review |
 | | Satisfaction développeur & nombre de Skills / `AGENTS.md` maintenus |
+
+---
+
+## 7. Atelier d'inspiration (10 min) : lancer la culture du Skill (Java · Angular · GitLab · Jira)
+
+À la fin du débrief (ou juste après la Slide 7), ouvrez la vitrine interactive [presentation/skills-catalogue.html](../presentation/skills-catalogue.html) (et partagez le guide complet [CATALOGUE-SKILLS-JAVA-ANGULAR-GITLAB-JIRA.md](CATALOGUE-SKILLS-JAVA-ANGULAR-GITLAB-JIRA.md) + les 5 blueprints prêts à copier dans [skill-blueprints/](skill-blueprints/)).
+
+1. **Montrez 2 skills qui parlent immédiatement à la salle** : `$flyway-safe-migration` côté Java/Spring et `$angular-signals-migrator` ou `$rxjs-leak-hunter` côté Angular, puis `$gitlab-ci-failure-triage` et `$jira-ticket-to-plan` en transverse.
+2. **Tour de table éclair (5 min) :** « Quelle tâche pénible de votre sprint actuel mériterait son premier Skill cette semaine ? » — notez les 3 meilleures idées et assignez un binôme volontaire avec le meta-skill `skill-creator-meta`.
+3. **Annoncez le rituel :** un dépôt GitLab partagé `engineering/codex-skills` + 15 min de *Skill of the Week* chaque vendredi pour partager, relire et adopter les meilleurs workflows de l'équipe.
