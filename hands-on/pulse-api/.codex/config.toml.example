@@ -1,0 +1,28 @@
+# Exemple à lire avec l’équipe. L'extension .example le rend inactif.
+# Dans un projet approuvé, les réglages de projet vont dans .codex/config.toml.
+# Garder le modèle fourni par la licence ou choisir un modèle disponible dans /model.
+# model = "gpt-5.3-codex"
+model_reasoning_effort = "medium"
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+# Profils v1 pour les CLI qui prennent encore en charge [profiles.*].
+# Avec les profils v2 (voir codex --help), placer les clés d'un profil
+# dans ~/.codex/safe-explore.config.toml ou ~/.codex/review.config.toml,
+# sans en-tête de table, puis lancer codex --profile safe-explore ou review.
+[profiles.safe-explore]
+sandbox_mode = "read-only"
+approval_policy = "never"
+model_reasoning_effort = "medium"
+
+[profiles.review]
+sandbox_mode = "read-only"
+approval_policy = "never"
+model_reasoning_effort = "high"
+
+# MCP facultatif. Décommenter uniquement pour consulter la documentation en ligne.
+# Aucun serveur MCP n’est requis pour exécuter le kata.
+# [mcp_servers.openaiDeveloperDocs]
+# url = "https://developers.openai.com/mcp"
+
+# Référence : https://developers.openai.com/codex/config-reference
