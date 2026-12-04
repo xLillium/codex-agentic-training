@@ -1712,9 +1712,9 @@ Ne modifie jamais un test pour le faire passer.</pre>
         <rect x="250" y="20" width="280" height="140" rx="14" class="box cy" stroke-width="2"/>
         <text x="268" y="46" class="t-mb f-cy" style="font-size:15px">src/server.js</text>
         <text x="268" y="66" class="t-s">routeur HTTP natif · Node ≥ 20</text>
-        <text x="268" y="92" class="t-m f-tx">GET  /api/invoices</text>
+        <text x="268" y="92" class="t-m f-tx">POST /api/invoices · GET /:id</text>
         <text x="268" y="111" class="t-m f-tx">GET  /api/invoices/export <tspan class="f-em" style="font-weight:700">M3</tspan></text>
-        <text x="268" y="130" class="t-m f-tx">POST /api/webhooks</text>
+        <text x="268" y="130" class="t-m f-tx">POST /api/webhooks/payment</text>
         <text x="268" y="149" class="t-m f-tx">GET  /api/metrics <tspan class="f-em" style="font-weight:700">M5</tspan></text>
         <path d="M530,90 L576,90" class="ln vi" marker-end="url(#a-vi)" marker-start="url(#a-vi)"/>
         <rect x="580" y="20" width="170" height="140" rx="14" class="box vi"/>
@@ -1755,9 +1755,9 @@ Ne modifie jamais un test pour le faire passer.</pre>
         <div class="code-cap reveal d3"><span>Setup · 2 minutes</span><span class="em">0 dépendance</span></div>
         <pre class="code reveal d3"><span class="p">$ </span>cd hands-on/pulse-api
 <span class="p">$ </span>node --version     <span class="c"># v20 ou plus</span>
-<span class="p">$ </span>npm test           <span class="c"># des tests échouent : normal</span>
-<span class="p">$ </span>npm run lint
-<span class="p">$ </span>git switch -c mission-1
+<span class="p">$ </span>npm test           <span class="c"># 4 tests baseline verts</span>
+<span class="p">$ </span>npm run lint       <span class="c"># 0 erreur</span>
+<span class="p">$ </span>npm run check:m1   <span class="c"># rouge avant M1 : normal</span>
 <span class="p">$ </span>codex --sandbox read-only</pre>
         <div class="card acc acc-am reveal d4">
           <h3>Règles du jeu</h3>
@@ -1781,7 +1781,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
     <ul>
       <li>Vérifier que tout le monde a Node 20+ et Codex authentifié AVANT de commencer : faire lever la main quand <code>npm test</code> tourne.</li>
       <li>Former les binômes en mélangeant juniors et seniors.</li>
-      <li>Rappeler que certains tests échouent au départ : c'est voulu, ce sont les missions.</li>
+      <li>Rappeler que <code>npm test</code> et <code>npm run lint</code> sont verts au départ, tandis que <code>npm run check:m1..m5</code> sont rouges : c'est voulu, ce sont vos objectifs de mission.</li>
     </ul>
     <h4>Culture</h4>
     <ul>
@@ -1828,8 +1828,8 @@ Ne modifie jamais un test pour le faire passer.</pre>
       </div>
       <div class="card mission acc-ro reveal d4">
         <div class="badge"><span class="mnum">M4</span><span class="pill" style="--acc:var(--ro);--acc-bg:var(--ro-bg)">NIV 3</span></div>
-        <div><h3>Skill sécurité + <code>/review</code></h3><p>Créer <code>.agents/skills/security-audit/SKILL.md</code>, lancer <code>/review</code>, corriger <code>src/webhooks.js</code> (<code>timingSafeEqual</code>, anti-replay) et <code>src/auth.js</code> / <code>src/server.js</code> (isolation tenant).</p></div>
-        <div class="proof"><b>Preuve</b>Tests d'attaque verts : signature, replay, cross-tenant</div>
+        <div><h3>Skill sécurité + <code>/review</code></h3><p>Créer <code>.agents/skills/security-audit/SKILL.md</code>, implémenter <code>src/webhooks.js</code> (<code>timingSafeEqual</code>, anti-replay ±300s), lancer <code>/review</code> et prouver l'isolation tenant (<code>src/auth.js</code> / <code>src/server.js</code>).</p></div>
+        <div class="proof"><b>Preuve</b><code>npm run check:m4</code> · signature, replay ±300s, cross-tenant</div>
         <div class="time">40′<small>min</small></div>
       </div>
       <div class="card mission acc-am reveal d5">
