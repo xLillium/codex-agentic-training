@@ -81,6 +81,12 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--cy); outline-offset: 2px; border-radius: 8px; }
 .wrap { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link:focus, .skip-link:focus-visible {
+  position: fixed !important; top: 10px; left: 10px; width: auto !important; height: auto !important;
+  margin: 0 !important; padding: 9px 14px !important; overflow: visible !important; clip: auto !important;
+  background: var(--surface); color: var(--text); border: 2px solid var(--cy); border-radius: 10px;
+  font: 600 13.5px/1.2 var(--sans); z-index: 200; box-shadow: var(--shadow); text-decoration: none;
+}
 .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--em); margin: 0 0 12px; }
 .section { padding: 56px 0 8px; }
 .section h2 { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 12px; }
@@ -338,7 +344,7 @@ footer.foot { padding: 40px 0 56px; color: var(--faint); font-size: 13px; }
 @media print {
   html[data-theme] { --bg: #fff; --bg-2: #fff; --surface: #fff; --surface-2: #f6f7f9; --surface-3: #eef0f3; --text: #000; --text-2: #222; --muted: #444; --faint: #666; --line: #ccc; --line-2: #999; --code-bg: #f6f7f9; --code-text: #111; --shadow: none; }
   body { background: #fff !important; color: #000; font-size: 11pt; }
-  .topbar, .filters, .card .open, .scrim, .drawer, .toast, .no-print { display: none !important; }
+  .topbar, .filters, .card .open, .scrim, .drawer, .toast, .no-print, #empty { display: none !important; }
   .card.is-hidden { display: flex !important; }
   .card, .step, .as-card, .stat, .fw-figure { box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; }
   .card { transform: none !important; }
@@ -351,7 +357,7 @@ footer.foot { padding: 40px 0 56px; color: var(--faint); font-size: 13px; }
 </style>
 </head>
 <body>
-<a class="sr-only" href="#catalogue">Aller au catalogue</a>
+<a class="sr-only skip-link" href="#catalogue">Aller au catalogue</a>
 
 <header class="topbar">
   <div class="wrap">
@@ -1059,7 +1065,7 @@ description: Transforme un ticket Jira (story ou tâche) en plan d'implémentati
 # Jira Ticket → Plan
 
 ## Procédure
-1. Lire le ticket via le MCP Jira : résumé, description, critères d'acceptation, sous-tâches, liens (`is blocked by`, `relates to`), commentaires récents, fixVersion.
+1. Lire le ticket en lecture seule via le MCP Jira (ou REST Jira Cloud : `GET /rest/api/3/issue/FACT-217?fields=summary,description,issuetype,updated`) : résumé, description (ADF), critères d'acceptation, sous-tâches et liens bloquants. Ne jamais copier de jeton ni exporter les commentaires PII sans accord.
 2. Numéroter les critères d'acceptation `AC-1..n`. Si un critère n'est pas testable, le reformuler en proposition explicite marquée « À valider PO ».
 3. Cartographier le code : `rg` sur les termes métier du ticket, `git log -S` sur les concepts clés. Lister fichiers Java (controller, service, entité, migration) et Angular (route, composant, service API) concernés.
 4. Rédiger `PLAN.md` à la racine de la branche selon `references/plan-template.md` :
@@ -1120,11 +1126,12 @@ description: Construit les notes de version à partir des MR réellement mergée
    - Corrections : référence Jira + symptôme corrigé
    - Technique : dépendances, migrations Flyway, changements de configuration
    - Actions de déploiement : migrations, variables d'environnement, ordre back/front
-6. Après validation : `glab release create v4.12.0 --notes-file RELEASE_NOTES.md`.
+6. Produire un brouillon privé `RELEASE_NOTES.md` avec un contrôle lecture seule de l'intervalle (MR mergées et commits `Revert` signalés) ; ne jamais publier la release GitLab ni modifier Jira sans validation humaine explicite.
 
 ## Interdits
 - Lister un ticket comme livré sans MR mergée dans l'intervalle de tags.
 - Reformuler un titre au point d'en changer le sens métier.
+- Exécuter `glab release create` ou envoyer les notes sans accord humain explicite.
 </script>
 
 <script type="text/plain" id="md-adr-drafter">
@@ -1241,7 +1248,7 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
       verify: "mvn -q test -Dtest='*QueryCountIT'",
       proof: 'Le test échoue sur <code>main</code> (SELECT = N + 1) et passe sur la branche avec <code>assertSelectCount(2)</code>.' },
 
-    { id: 'flyway-safe-migration', cat: 'java', level: 'qw',
+    { id: 'flyway-safe-migration', cat: 'java', level: 'acc',
       title: 'Des migrations Flyway qui ne verrouillent pas la prod',
       pitch: 'Un <code>CREATE INDEX</code> a bloqué <code>payment</code> 6 min <span class="arrow">→</span> chaque script <code>V__</code> est passé au crible avant merge.',
       tools: ['Flyway', 'mvn', 'PostgreSQL', 'Testcontainers', 'git'],
@@ -1269,7 +1276,7 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
       verify: 'mvn -q test -Dtest=AuthorizationMatrixTest',
       proof: 'Chaque cellule non conforme de la matrice échoue avant correctif, puis passe.' },
 
-    { id: 'openapi-to-angular-sync', cat: 'java', level: 'gc',
+    { id: 'openapi-to-angular-sync', cat: 'java', level: 'acc',
       title: 'Contrat OpenAPI → client Angular, sans copier-coller',
       pitch: '<code>customerId</code> renommé côté back, le front casse en recette <span class="arrow">→</span> breaking change détecté avant merge, client typé régénéré.',
       tools: ['springdoc', 'oasdiff', 'openapi-generator', 'ng', 'glab'],
@@ -1340,7 +1347,7 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
       verify: 'ng build --configuration production --stats-json',
       proof: 'Build vert avec les budgets <code>maximumError</code> inchangés ; delta par chunk affiché.' },
 
-    { id: 'a11y-design-system-check', cat: 'angular', level: 'acc',
+    { id: 'a11y-design-system-check', cat: 'angular', level: 'qw',
       title: 'Accessibilité corrigée à la source : le design system',
       pitch: '140 non-conformités RGAA à 3 semaines de la prod <span class="arrow">→</span> défauts corrigés une fois dans la lib partagée.',
       tools: ['axe-core', 'Playwright', 'angular-eslint a11y', 'ng test'],
@@ -1354,7 +1361,7 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
       verify: "npx playwright test a11y/ && npx eslint 'projects/ds/**/*.html'",
       proof: 'Zéro violation axe <code>wcag2a</code> / <code>wcag2aa</code> sur chaque état ; parcours clavier scripté vert.' },
 
-    { id: 'flaky-e2e-stabilizer', cat: 'angular', level: 'gc',
+    { id: 'flaky-e2e-stabilizer', cat: 'angular', level: 'acc',
       title: 'Stabiliser un e2e Playwright, preuve à 50/50',
       pitch: 'Job e2e rouge 1 fois sur 6, tout le monde clique « Retry » <span class="arrow">→</span> cause classée, correctif prouvé par 50 runs verts.',
       tools: ['Playwright', '--repeat-each', 'trace viewer', 'glab'],
@@ -1397,7 +1404,7 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
       verify: 'git diff --stat origin/main...HEAD && glab mr update <iid> --description "$(cat .mr-brief.md)"',
       proof: 'Chaque fichier du diff apparaît dans l’ordre de lecture ; chaque preuve est une commande rejouable.' },
 
-    { id: 'gitlab-mr-pre-review', cat: 'gitlab', level: 'acc',
+    { id: 'gitlab-mr-pre-review', cat: 'gitlab', level: 'qw',
       title: 'Pré-review contre la checklist d’équipe',
       pitch: '60 % du temps des seniors sur les mêmes remarques <span class="arrow">→</span> pré-review locale, 10 remarques max, classées.',
       tools: ['git diff', 'mvn verify', 'ng lint', 'team-checklist.md'],
@@ -1454,7 +1461,7 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
       verify: "rg -c '^- AC-' PLAN.md",
       proof: 'Chaque AC du ticket a son test cible dans <code>PLAN.md</code> ; les questions ouvertes sont listées avant la première ligne de code.' },
 
-    { id: 'jira-bug-to-red-test', cat: 'jira', level: 'acc',
+    { id: 'jira-bug-to-red-test', cat: 'jira', level: 'qw',
       title: 'Bug Jira → test rouge → correctif',
       pitch: 'Arrondi EUR→CHF corrigé deux fois, revenu deux fois <span class="arrow">→</span> test de régression rouge d’abord, nommé d’après le ticket.',
       tools: ['Jira MCP', 'JUnit 5', 'AssertJ', 'ng test', 'glab'],
@@ -1468,7 +1475,7 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
       verify: "mvn -q test -Dtest='PAY1519_*'",
       proof: 'La MR contient la sortie rouge (avant) puis verte (après) de la même commande.' },
 
-    { id: 'release-notes-changelog-builder', cat: 'jira', level: 'qw',
+    { id: 'release-notes-changelog-builder', cat: 'jira', level: 'acc',
       title: 'Des notes de version qui disent la vérité',
       pitch: 'Vendredi 17 h, 34 titres recopiés à la main, 2 features non livrées annoncées <span class="arrow">→</span> notes issues de Git, recoupées avec Jira.',
       tools: ['git log', 'glab mr view', 'glab release', 'Jira MCP'],
@@ -1476,11 +1483,11 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
       tags: 'release notes changelog version livraison fixversion jira tag deploiement recette',
       pain: 'Vendredi 17 h, release 4.12 : le PO recopie 34 titres de tickets Jira à la main. Deux fonctionnalités dont les MR n’étaient pas mergées apparaissent dans les notes envoyées au client.',
       trigger: 'Avant chaque release, mise en recette ou démo client.',
-      outcome: 'Notes en sections métier / corrections / technique / actions de déploiement, rapprochement Git ↔ Jira, release GitLab créée après validation.',
+      outcome: 'Brouillon privé <code>RELEASE_NOTES.md</code> en sections métier / corrections / technique / actions de déploiement, rapprochement Git ↔ Jira et liste des reverts ; aucune publication automatique.',
       files: [['SKILL.md', 'procédure + interdits'], ['references/release-template.md', 'sections et ton'], ['references/reconciliation.md', 'règles Git ↔ fixVersion'], ['scripts/collect-range.sh', 'MR et tickets entre deux tags']],
-      guards: ['Aucun ticket listé comme livré sans MR mergée dans l’intervalle de tags.', 'Les titres ne sont pas reformulés au point d’en changer le sens métier.', 'Migrations Flyway et variables d’environnement toujours listées en « Actions de déploiement ».'],
-      verify: "git log --first-parent --oneline v4.11.0..v4.12.0 && glab release create v4.12.0 --notes-file RELEASE_NOTES.md",
-      proof: 'Chaque entrée des notes renvoie à une MR mergée de l’intervalle ; les écarts Jira sont listés à part.' },
+      guards: ['Aucun ticket listé comme livré sans MR mergée dans l’intervalle de tags.', 'Les titres ne sont pas reformulés au point d’en changer le sens métier.', 'Migrations Flyway et variables d’environnement toujours listées en « Actions de déploiement » ; aucune publication automatique.'],
+      verify: "git log --first-parent --oneline v4.11.0..v4.12.0 && git log --grep='^Revert' --oneline v4.11.0..v4.12.0",
+      proof: 'Contrôle lecture seule : chaque entrée du brouillon renvoie à une MR mergée de l’intervalle et tout commit Revert ou écart Jira est signalé à part.' },
 
     /* ---------------- Culture & Archi ---------------- */
     { id: 'adr-drafter', cat: 'culture', level: 'qw',
@@ -1806,8 +1813,6 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
       page.setAttribute('inert', ''); page.setAttribute('aria-hidden', 'true');
       topbar.setAttribute('inert', ''); topbar.setAttribute('aria-hidden', 'true');
       $('dClose').focus();
-    } else {
-      lastTrigger = (cardsById[id] && cardsById[id].querySelector('.open')) || lastTrigger;
     }
     try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// sans historique */ }
   }
@@ -1823,7 +1828,10 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
     currentId = null;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignoré */ }
     var t = lastTrigger; lastTrigger = null;
-    if (t && document.contains(t)) t.focus({ preventScroll: false });
+    var triggerVisible = t && document.contains(t) && !t.closest('.is-hidden') && !t.closest('[hidden]');
+    var fallback = $('search') || $('btnTheme');
+    var target = triggerVisible ? t : fallback;
+    if (target && typeof target.focus === 'function') target.focus({ preventScroll: false });
   }
 
   function step(dir) {
