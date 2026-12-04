@@ -12,7 +12,7 @@ Prends la révision réellement déployée, le SHA candidat, le module et la ver
 3. **Rejouer en isolation.** Utilise le harnais de migration du projet seulement après avoir vérifié qu’il crée sa propre base éphémère, sans profil distant, callbacks externes ni secrets de production. Sur la base créée pour ce test, appliquer les scripts de la révision déployée, charger les cas synthétiques aux limites, puis appliquer le candidat. Une seconde base vide vérifie l’installation neuve. Exemple pour un projet Maven avec Failsafe et une classe dédiée, depuis son module :
 
    ```sh
-   ./mvnw -B -Dit.test=FlywayUpgradeIT -DfailIfNoTests=true verify
+   ./mvnw -B -Dit.test=FlywayUpgradeIT verify
    ```
 
    Remplace la classe par le test existant et emploie le wrapper à son vrai chemin. Contrôle le rapport `target/failsafe-reports/TEST-*.xml` de cette exécution : test attendu exécuté, zéro erreur, échec ou test ignoré. Le harnais doit appeler `Flyway.validate()` après migration, contrôler la valeur des données converties et rejouer les lectures/écritures applicatives ciblées. Si seul le démarrage à vide est testé, le passage N−1 → N reste **non vérifié**. [Sémantique de la validation Flyway](https://documentation.red-gate.com/flyway/reference/commands/validate)

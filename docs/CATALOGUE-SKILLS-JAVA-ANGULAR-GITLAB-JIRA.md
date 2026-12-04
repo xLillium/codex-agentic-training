@@ -199,7 +199,7 @@ Les horizons indiquent quand **essayer** un premier usage en équipe. Les comman
 
 **Déclencheur et entrées.** Pipelines comparables de MR, SHA/configuration CI, jobs, `needs`, barrières de stage, durée en file et durée d’exécution.
 
-**Automatisation.** `glab api --paginate "projects/$PROJECT_ID/pipelines/$PIPELINE_ID/jobs?per_page=100"` fournit les temps par tentative. `scripts/critical-path.mjs` croise ces mesures avec le graphe effectif, écarte les retries du parcours nominal et restitue attente, calcul et dépendance bloquante. Comparer médianes de séries équivalentes avec caches froids/chauds identifiés.
+**Automatisation.** `glab api --paginate "projects/$PROJECT_ID/pipelines/$PIPELINE_ID/jobs?per_page=100&include_retried=true"` fournit les temps par tentative. `scripts/critical-path.mjs` croise ces mesures avec le graphe effectif, écarte les retries du parcours nominal et restitue attente, calcul et dépendance bloquante. Comparer médianes de séries équivalentes avec caches froids/chauds identifiés.
 
 **Garde-fou et preuve.** Afficher le chemin avant/après et le temps total jusqu’au dernier contrôle requis. Un chevauchement supposé reste une estimation jusqu’au pipeline pilote. Préserver dépendances d’artefacts, tests, scans et règles des branches protégées.
 

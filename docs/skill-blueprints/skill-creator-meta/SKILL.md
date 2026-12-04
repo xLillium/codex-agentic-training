@@ -12,7 +12,19 @@ description: "Capturer une procédure d’équipe déjà répétée dans un skil
 5. **Valider le paquet.** Définis `DIR` comme le dossier du skill produit. Si PyYAML est déjà disponible, cette commande vérifie le contrat minimal d’en-tête :
 
    ```sh
-   python -c "import pathlib,re,sys,yaml; p=pathlib.Path(sys.argv[1]); s=(p/'SKILL.md').read_text(encoding='utf-8'); m=re.match(r'\A---\n(.+?)\n---\n(.+)',s,re.S); assert m; f=yaml.safe_load(m[1]); assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',p.name) and f['name']==p.name and isinstance(f['description'],str) and f['description'].strip() and m[2].strip()" "$DIR"
+   python3 - "$DIR" <<'PY'
+   import pathlib, re, sys, yaml
+   p = pathlib.Path(sys.argv[1]).resolve()
+   s = (p / 'SKILL.md').read_text(encoding='utf-8').replace('\r\n', '\n')
+   m = re.match(r'\A---\n(.+?)\n---\n(.+)', s, re.S)
+   assert m, 'Frontmatter YAML manquant ou mal fermé'
+   f = yaml.safe_load(m[1])
+   assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', p.name), f'Nom de dossier invalide : {p.name}'
+   assert f.get('name') == p.name, f"name ({f.get('name')}) != dossier ({p.name})"
+   assert isinstance(f.get('description'), str) and f['description'].strip(), 'description vide'
+   assert m[2].strip(), 'Corps du SKILL.md vide'
+   print('SKILL OK:', p.name)
+   PY
    ```
 
    À défaut, utilise le validateur YAML déjà verrouillé par le dépôt. Lance chaque helper avec ses fixtures et archive les résultats attendus/obtenus dans le descriptif proposé de la MR. Une ressource citée comme requise doit être livrée et accessible depuis le dossier copié seul.
