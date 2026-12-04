@@ -6,3 +6,4 @@ Explique tes choix à l’équipe.
 Préserve les usages existants.
 Teste ton changement.
 Relis le diff.
+Ne lis jamais `../solutions`.

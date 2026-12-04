@@ -8,6 +8,9 @@ export function createLedger() {
 
   function createInvoice(tenantId, payload, idempotencyKey) {
     const input = normalizeInvoice(payload);
+    if (idempotencyKey !== undefined && idempotencyKey !== null && String(idempotencyKey).trim() === '') {
+      throw problem(400, 'Invalid idempotency key');
+    }
     const scope = JSON.stringify([tenantId, idempotencyKey]);
     const fingerprint = JSON.stringify(input);
     const previous = idempotencyKey && replays.get(scope);

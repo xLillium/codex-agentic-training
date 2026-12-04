@@ -17,7 +17,7 @@ codex --version
 codex login status
 ```
 
-Attendu au départ : quatre tests et un lint verts. Aucun `npm install` à lancer. Le kata et ses contrôles tournent hors ligne. Les sessions avec Codex utilisent l’accès de votre organisation. Si la session est déconnectée, exécutez `codex login` et suivez le parcours proposé. Sous Windows, `npm.cmd` remplace `npm` si PowerShell bloque son lanceur. Sur une ancienne version 20.x de Windows qui ne développe pas le glob du runner, utilisez Git Bash comme shell de scripts npm ou une version LTS plus récente.
+Attendu au départ : quatre tests et un lint verts. Aucun `npm install` à lancer. Le kata et ses contrôles tournent hors ligne. Les sessions avec Codex utilisent l’accès de votre organisation. Si la session est déconnectée, exécutez `codex login` et suivez le parcours proposé. Sous Windows, `npm.cmd` remplace `npm` si PowerShell bloque son lanceur. En mode `--sandbox workspace-write`, si l'écoute locale `127.0.0.1` des tests HTTP est bloquée par la sandbox réseau par défaut, approuvez la commande de test lorsqu'elle est proposée (ou lancez `npm test` dans un second terminal).
 
 Le serveur écoute sur `127.0.0.1:3000` avec `npm start` et s’arrête avec Ctrl+C. Les tests choisissent un port libre et ferment leur serveur. Chaque `check:mX` doit être rouge avant son exercice et vert après. Le contrôle final exige les cinq missions.
 
@@ -81,7 +81,7 @@ Les blocs `sh` sont des commandes de terminal. Les commandes commençant par une
 
 > O — Livrer GET /api/invoices/export avec parcours stable dans l’ordre de création.
 > C — Une facture a un status draft ou paid. L’acteur vient de x-api-key. Filtre d’abord son tenant, puis le status demandé, puis la page.
-> C — limit de 1 à 100 (25 par défaut), cursor = ID final de la page précédente, format=json par défaut ou ndjson. JSON renvoie {items,nextCursor}, avec null en fin de parcours. NDJSON renvoie une facture JSON par ligne, Content-Type application/x-ndjson et x-next-cursor seulement s’il reste une page. Zéro résultat donne zéro ligne. Réponds 400 à tout limit, cursor, status ou format invalide. Si tenant est fourni dans la query, il doit correspondre à l’acteur.
+> C — limit de 1 à 100 (25 par défaut), cursor = ID final de la page précédente, format=json par défaut ou ndjson. JSON renvoie {items,nextCursor}, avec null en fin de parcours. NDJSON renvoie une facture JSON par ligne, Content-Type application/x-ndjson et x-next-cursor seulement s’il reste une page. Zéro résultat donne zéro ligne. Réponds 400 à tout limit, cursor (y compris `cursor=` vide), status ou format invalide. Si tenant est fourni dans la query, il doit correspondre à l’acteur.
 > V — Parcours cinq lignes par pages de deux dans chaque format, compare la liste complète aux IDs attendus, vérifie le filtre et les erreurs. Exécute le contrôle M3.
 
 **Validation.** `npm run check:m3`. Demandez au navigateur de prédire le dernier curseur et le contenu du dernier lot.

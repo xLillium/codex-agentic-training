@@ -70,7 +70,7 @@ Dans toute équipe qui reçoit des licences Codex, vous aurez généralement tro
   ```bash
   codex review --uncommitted
   ```
-- **Ce qu'il faut pointer à l'écran :** Les constats précis sur `src/webhooks.js` (comparaison `===` vulnérable au timing attack, absence de fenêtre anti-replay) et `src/auth.js`/`src/server.js` (isolation multi-tenant).
+- **Ce qu'il faut pointer à l'écran :** La vérification de la frontière de confiance sur `src/webhooks.js` (le starter rejette tout par défaut *fail-closed* : la revue vérifie l'usage de `crypto.timingSafeEqual` avec contrôle de longueur et la fenêtre anti-replay `±300s`) et la preuve d'isolation multi-tenant sur `src/auth.js`/`src/server.js` (lectures et exports).
 - **Plan B :** Projetez la checklist de `hands-on/solutions/security-audit-SKILL.md` et montrez le diff entre le starter `src/webhooks.js` et `hands-on/solutions/patches/src/webhooks.js`.
 
 ---

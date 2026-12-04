@@ -62,7 +62,7 @@ Ce script applique les solutions dans un répertoire temporaire isolé, exécute
 | **Mission 1** | Niv 1 — Exploration sûre | `--sandbox read-only`, `@file`, `/plan` avant tout edit | Cartographie → `notes/mission1-audit.md` |
 | **Mission 2** | Niv 2 — Contexte & TDD | `AGENTS.md`, `codex debug prompt-input`, prompt **O-C-C-V**, boucle Red-Green | Bugs arrondi centimes (`src/pricing.js`) & idempotence (`src/ledger.js`) |
 | **Mission 3** | Niv 3 — Harness Engineering | `/plan` validé, `/diff`, `/compact`, contrat API exécutable | Feature `GET /api/invoices/export` (curseur, `json\|ndjson`, validation 400) |
-| **Mission 4** | Niv 3+ — Skills & Review | Agent Skill (`SKILL.md`), progressive disclosure, `/review` (`codex review --uncommitted`) | Failles `timingSafeEqual`/anti-replay (`src/webhooks.js`) & isolation multi-tenant (`src/auth.js`, `src/server.js`) |
+| **Mission 4** | Niv 3+ — Skills & Review | Agent Skill (`SKILL.md`), progressive disclosure, `/review` (`codex review --uncommitted`) | Vérification webhook `timingSafeEqual` / anti-replay ±300s (`src/webhooks.js`) & preuve d'isolation multi-tenant (`src/auth.js`, `src/server.js`) |
 | **Mission 5** | Niv 4 — Tech Lead Agentique | **Git Worktrees** parallèles, ownership disjoint, intégration `--no-ff`, `codex exec` CI | `src/metrics.js` (`GET /api/metrics` admin) + `src/retry-queue.js` (backoff exponentiel + DLQ) |
 
 ---
