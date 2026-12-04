@@ -1,0 +1,20 @@
+{
+  "name": "pulse-api-kata",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "lint": "node scripts/lint.mjs",
+    "check:m1": "node scripts/check-mission.mjs m1",
+    "check:m2": "node scripts/check-mission.mjs m2",
+    "check:m3": "node scripts/check-mission.mjs m3",
+    "check:m4": "node scripts/check-mission.mjs m4",
+    "check:m5": "node scripts/check-mission.mjs m5",
+    "check:all": "node scripts/check-mission.mjs all"
+  }
+}
