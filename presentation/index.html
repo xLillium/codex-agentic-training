@@ -155,14 +155,21 @@ pre.code {
 }
 pre.code.sm { font-size: 13.6px; line-height: 1.55; padding: 12px 16px; }
 pre.code.xs { font-size: 12.8px; line-height: 1.5; padding: 11px 14px; }
-pre.code::after {
-  content: "copier ⧉"; position: absolute; top: 8px; right: 10px; padding: 3px 8px; border-radius: 6px;
-  font: 600 11px/1.2 var(--mono); letter-spacing: .06em; color: var(--muted);
-  background: var(--surface-3); border: 1px solid var(--line); opacity: 0; transition: opacity .2s ease;
+pre.code-tree {
+  margin: 0; font: 400 12.4px/1.42 var(--mono); color: var(--muted);
+  background: var(--surface-2); border: 1px dashed var(--line-2); border-radius: 10px;
+  padding: 8px 12px; white-space: pre; overflow: hidden;
 }
 pre.code:hover { border-color: var(--line-2); }
-pre.code:hover::after { opacity: 1; }
 pre.code.copied { border-color: var(--em); }
+pre.code .copy-btn {
+  appearance: none; position: absolute; top: 8px; right: 10px; padding: 3px 8px; border-radius: 6px;
+  font: 600 11px/1.2 var(--mono); letter-spacing: .06em; color: var(--muted); cursor: pointer;
+  background: var(--surface-3); border: 1px solid var(--line); opacity: 0; transition: opacity .2s ease, border-color .2s ease, color .2s ease;
+}
+pre.code:hover .copy-btn, pre.code:focus-within .copy-btn, pre.code .copy-btn:focus-visible, pre.code.copied .copy-btn { opacity: 1; }
+pre.code .copy-btn:hover, pre.code .copy-btn:focus-visible { color: var(--text); border-color: var(--cy); outline: 2px solid var(--cy); outline-offset: 2px; }
+pre.code.copied .copy-btn { color: var(--em); border-color: var(--em); }
 .code .c { color: var(--code-c); } .code .k { color: var(--cy); } .code .s { color: var(--em); }
 .code .v { color: var(--am); } .code .r { color: var(--ro); } .code .p { color: var(--faint); user-select: none; }
 .code .h { color: var(--vi); font-weight: 600; }
@@ -395,6 +402,15 @@ html.idle #viewport { cursor: none; }
 #toolbar kbd { font: 600 10.5px/1 var(--mono); padding: 2px 5px; border-radius: 4px; border: 1px solid var(--line-2); color: var(--muted); }
 #counter { font: 700 12.5px/1 var(--mono); color: var(--text); padding: 0 10px; letter-spacing: .06em; min-width: 72px; text-align: center; }
 #toolbar .sep { width: 1px; height: 18px; background: var(--line-2); margin: 0 3px; }
+@media (max-width: 680px) {
+  #toolbar {
+    left: 8px; right: 8px; bottom: 8px; max-width: calc(100vw - 16px);
+    justify-content: center; flex-wrap: wrap; gap: 2px; padding: 4px;
+  }
+  #toolbar button { padding: 6px 8px; font-size: 11.5px; gap: 4px; }
+  #toolbar kbd, #toolbar .sep { display: none; }
+  #counter { min-width: 56px; padding: 0 6px; font-size: 11.5px; }
+}
 
 #notes-panel {
   position: fixed; left: 0; right: 0; bottom: 0; height: 36vh; min-height: 220px; z-index: 35;
@@ -533,7 +549,7 @@ html.overview-open #overview { display: flex; }
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>De 0 à Hero</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 0:00 → 0:04 · 4 min</p>
+    <p class="n-time">⏱ 0:00 → 0:10 · 10 min (Ouverture & Icebreaker)</p>
     <h4>Message clé</h4>
     <p>Aujourd'hui, on ne vient pas apprendre « un outil de plus ». On change la nature du travail : moins de frappe, plus de conception, de spécification et de vérification. L'objectif est concret : ce soir, chacun a livré du code vérifié avec Codex sur un vrai kata.</p>
     <h4>Mise en scène</h4>
@@ -611,7 +627,7 @@ html.overview-open #overview { display: flex; }
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Paradigme</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 0:04 → 0:10 · 6 min</p>
+    <p class="n-time">⏱ 0:10 → 0:13 · 3 min</p>
     <h4>Message clé</h4>
     <p>La plupart des équipes plafonnent au Niv 1 : elles « utilisent l'IA » mais restent l'intermédiaire manuel. Le saut de valeur se fait au Niv 3, quand l'environnement (tests, AGENTS.md, Skills) permet à l'agent de se corriger seul.</p>
     <h4>Interaction</h4>
@@ -692,7 +708,7 @@ html.overview-open #overview { display: flex; }
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Boucle agentique</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 0:10 → 0:17 · 7 min</p>
+    <p class="n-time">⏱ 0:13 → 0:17 · 4 min</p>
     <h4>Message clé</h4>
     <p>Démystifier l'agent : ce n'est pas de la magie, c'est une boucle outil → observation → correction. Toute la journée découle de cette idée : si l'on veut un agent fiable, on lui donne des oracles rapides et déterministes.</p>
     <h4>Démo live (3 min)</h4>
@@ -786,13 +802,13 @@ et isolation tenant</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Surfaces</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 0:17 → 0:23 · 6 min</p>
+    <p class="n-time">⏱ 0:17 → 0:21 · 4 min</p>
     <h4>Message clé</h4>
     <p>Une seule intelligence, plusieurs points d'entrée. Les fondations (AGENTS.md, Skills, config.toml, MCP) sont partagées : ce qu'on investit dans le repo profite à toutes les surfaces.</p>
     <h4>Démo live (2 min)</h4>
     <ul>
       <li>Montrer <code>codex --help</code> et <code>codex exec --help</code> : interactif vs headless.</li>
-      <li>Si l'App est installée : ouvrir deux threads côte à côte et montrer qu'ils travaillent dans des worktrees distincts.</li>
+      <li>Si l'App est installée : ouvrir deux threads côte à côte en sélectionnant explicitement le mode <b>Worktree</b> pour chacun (un thread local peut partager le même checkout) et montrer leur isolation.</li>
       <li>Montrer une PR avec un commentaire <code>@codex review</code> déjà traité (préparez-la la veille pour ne pas attendre).</li>
     </ul>
     <h4>Culture</h4>
@@ -858,7 +874,7 @@ Termine par un résumé du diff en 5 lignes maximum.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Pilier 1 · Prompting</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 0:23 → 0:31 · 8 min</p>
+    <p class="n-time">⏱ 0:21 → 0:25 · 4 min (+ Démo 1 live 0:25 → 0:30)</p>
     <h4>Message clé</h4>
     <p>Le prompt n'est pas une conversation, c'est une spec. Les deux blocs les plus souvent oubliés sont les plus rentables : les <b>Contraintes</b> (réduisent l'espace de recherche) et la <b>Vérification</b> (transforme « ça a l'air bon » en exit code 0).</p>
     <h4>Démo live (3 min)</h4>
@@ -903,7 +919,7 @@ Termine par un résumé du diff en 5 lignes maximum.</pre>
         <div class="card" style="padding:14px 16px;font-size:15px;color:var(--muted)"><b>Boucle vivante :</b> <code>/init</code> génère un premier jet — à élaguer. Ensuite, chaque erreur répétée de l'agent devient <b>une ligne</b>.</div>
       </div>
       <div class="col reveal d3">
-        <div class="code-cap"><span>repo/AGENTS.md · exemple PulseAPI</span><span class="em">16 lignes · &lt; 150 ✓</span></div>
+        <div class="code-cap"><span>repo/AGENTS.md · extrait PulseAPI</span><span class="em">25–150 lignes en M2 ✓</span></div>
         <pre class="code" style="font-size:15.5px;line-height:1.62"><span class="h"># AGENTS.md — PulseAPI</span>
 <span class="k">## Commandes</span>
 - Tests : <span class="s">npm test</span> (doit rester &lt; 10 s)
@@ -942,7 +958,7 @@ Termine par un résumé du diff en 5 lignes maximum.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Pilier 2 · Context Engineering</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 0:31 → 0:39 · 8 min</p>
+    <p class="n-time">⏱ 0:30 → 0:33 · 3 min</p>
     <h4>Message clé</h4>
     <p>AGENTS.md est le levier le plus rentable de la journée : 30 minutes d'écriture, gain sur chaque session de chaque développeur. Mais chaque ligne coûte du contexte à chaque tour : il doit rester court, impératif et vérifiable.</p>
     <h4>Démo live (3 min)</h4>
@@ -1015,17 +1031,14 @@ Termine par un résumé du diff en 5 lignes maximum.</pre>
         <text x="410" y="428" class="t-m f-am">coût nul tant qu'inutilisés</text>
       </svg>
       <div class="col">
-        <pre class="code xs reveal d3"><span class="c">.agents/skills/security-audit/</span>
-<span class="c">├── SKILL.md</span>
-<span class="c">├── scripts/scan-secrets.sh</span>
-<span class="c">└── references/owasp-node.md</span>
-
-<span class="p">---</span>
+        <pre class="code-tree reveal d3">.agents/skills/security-audit/
+├── SKILL.md   ├── scripts/scan-secrets.sh   └── references/owasp-node.md</pre>
+        <pre class="code xs reveal d3"><span class="c">---</span>
 <span class="k">name:</span> security-audit
 <span class="k">description:</span> Audite un module Node (auth,
   webhooks, isolation tenant). À utiliser avant
   toute PR qui touche src/auth.js ou src/webhooks.js.
-<span class="p">---</span>
+<span class="c">---</span>
 1. Lance scripts/scan-secrets.sh, lis la sortie.
 2. Vérifie HMAC (timingSafeEqual) + anti-replay.
 3. Vérifie le filtrage tenantId de chaque route.
@@ -1045,7 +1058,7 @@ Termine par un résumé du diff en 5 lignes maximum.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Pilier 3 · Skills</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 0:39 → 0:46 · 7 min</p>
+    <p class="n-time">⏱ 0:33 → 0:36 · 3 min</p>
     <h4>Message clé</h4>
     <p>Les Skills résolvent le dilemme du contexte : on veut beaucoup d'expertise disponible, mais peu d'expertise chargée. La progressive disclosure garde l'index léger, et ne charge le corps (puis les scripts et références) que quand la tâche le demande.</p>
     <h4>Démo live (2 min)</h4>
@@ -1132,7 +1145,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Pilier 4 · Harness</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 0:46 → 0:54 · 8 min</p>
+    <p class="n-time">⏱ 0:36 → 0:39 · 3 min</p>
     <h4>Message clé</h4>
     <p>C'est le pilier qui sépare le Niv 2 du Niv 3. Investir dans le harness (tests rapides, lint, contrats) rapporte doublement : l'agent converge seul, et les humains gagnent la même boucle de feedback.</p>
     <h4>Démo live (3 min)</h4>
@@ -1219,7 +1232,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Pilier 5 · Sécurité</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 0:54 → 1:01 · 7 min</p>
+    <p class="n-time">⏱ 0:39 → 0:41 · 2 min</p>
     <h4>Message clé</h4>
     <p>La sandbox n'est pas une gêne, c'est ce qui permet de donner de l'autonomie sans angoisse. Le réglage par défaut de l'équipe : <code>workspace-write</code> + <code>on-request</code>, réseau coupé. On descend en <code>read-only</code> pour explorer, on ne monte en <code>danger-full-access</code> que dans un environnement jetable.</p>
     <h4>Démo live (2 min)</h4>
@@ -1287,7 +1300,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Pilier 6 · Commandes</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 1:01 → 1:07 · 6 min</p>
+    <p class="n-time">⏱ 0:41 → 0:43 · 2 min</p>
     <h4>Message clé</h4>
     <p>La qualité d'une session se joue sur son hygiène. Le contexte n'est pas infini : au-delà de ~60 %, les instructions du début pèsent moins. On compacte, ou on recommence une session neuve avec un résumé.</p>
     <h4>Démo live (2 min)</h4>
@@ -1377,7 +1390,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Pilier 7 · MCP</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 1:07 → 1:13 · 6 min</p>
+    <p class="n-time">⏱ 0:43 → 0:45 · 2 min (+ Démo 2 live 0:45 → 0:50)</p>
     <h4>Message clé</h4>
     <p>MCP transforme l'agent « qui ne connaît que le repo » en agent qui connaît le contexte : la spec dans le ticket, la décision dans l'ADR, l'erreur dans les logs. Mais chaque connexion est une porte : on l'ouvre en lecture seule, avec un token au scope minimal.</p>
     <h4>Démo live (2 min)</h4>
@@ -1474,7 +1487,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Pilier 8 · Parallélisme</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 1:13 → 1:20 · 7 min</p>
+    <p class="n-time">⏱ 0:50 → 0:52 · 2 min</p>
     <h4>Message clé</h4>
     <p>Le parallélisme est le Niv 4 : il multiplie le débit, mais seulement si le découpage est propre. Les worktrees donnent l'isolation physique (un répertoire par branche) ; le découpage par fichiers disjoints donne l'isolation logique. Les subagents en lecture seule apportent exploration et review sans risque de conflit.</p>
     <h4>Démo live (3 min)</h4>
@@ -1546,7 +1559,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Qualité &amp; review</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 1:20 → 1:26 · 6 min</p>
+    <p class="n-time">⏱ 0:52 → 0:54 · 2 min</p>
     <h4>Message clé</h4>
     <p>Avec un agent, le coût d'écriture tend vers zéro ; le coût de review devient le coût principal. Le risque numéro un n'est pas le code faux évident, c'est le code plausible : il passe la review rapide.</p>
     <h4>Démo live (2 min)</h4>
@@ -1590,7 +1603,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Anti-patterns</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 1:26 → 1:32 · 6 min</p>
+    <p class="n-time">⏱ 0:54 → 0:55 · 1 min</p>
     <h4>Message clé</h4>
     <p>Ces sept pièges, tout le monde va en tomber au moins dans deux cette semaine. L'objectif n'est pas de les éviter par discipline héroïque, mais de les reconnaître vite et d'appliquer l'antidote.</p>
     <h4>Interaction (2 min)</h4>
@@ -1670,7 +1683,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Adoption 30-60-90</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 1:32 → 1:38 · 6 min</p>
+    <p class="n-time">⏱ 0:55 → 0:57 · 2 min</p>
     <h4>Message clé</h4>
     <p>La formation est un point de départ. L'adoption se joue dans les 90 jours suivants, par paliers : d'abord les fondations dans chaque repo, puis la capitalisation (Skills, review), enfin le parallélisme et l'automatisation.</p>
     <h4>Mise en scène</h4>
@@ -1774,7 +1787,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Hands-on · PulseAPI</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 1:38 → 1:43 · 5 min</p>
+    <p class="n-time">⏱ 0:57 → 0:58 · 1 min (puis pause & setup 1:00 → 1:10)</p>
     <h4>Message clé</h4>
     <p>On passe de la théorie à la pratique. PulseAPI est volontairement petit (lisible en 15 minutes) mais réaliste : argent, idempotence, webhooks signés, multi-tenant. Chaque module porte un piège que les piliers permettent de trouver.</p>
     <h4>Mise en scène</h4>
@@ -1809,40 +1822,40 @@ Ne modifie jamais un test pour le faire passer.</pre>
   <div class="slide-body">
     <div class="missions">
       <div class="card mission acc-em reveal d1">
-        <div class="badge"><span class="mnum">M1</span><span class="pill">NIV 2</span></div>
+        <div class="badge"><span class="mnum">M1</span><span class="pill">NIV 1</span></div>
         <div><h3>Explorer sans casser</h3><p><code>codex --sandbox read-only</code> + <code>/plan</code> : cartographier PulseAPI, repérer risques et bugs suspects sans modifier un octet du code.</p></div>
-        <div class="proof"><b>Preuve</b><code>notes/mission1-audit.md</code> · <code>git status</code> : 0 fichier de <code>src/</code> modifié</div>
-        <div class="time">25′<small>min</small></div>
+        <div class="proof"><b>Preuve</b><code>npm run check:m1</code> · <code>notes/mission1-audit.md</code> + 0 edit <code>src/</code></div>
+        <div class="time">15′<small>min</small></div>
       </div>
       <div class="card mission acc-cy reveal d2">
-        <div class="badge"><span class="mnum">M2</span><span class="pill" style="--acc:var(--cy);--acc-bg:var(--cy-bg)">NIV 2 → 3</span></div>
-        <div><h3>Context Engineering + Bugfix TDD</h3><p>Écrire <code>AGENTS.md</code> (&lt; 150 lignes), puis test rouge → fix : <code>src/pricing.js</code> (arrondi au centime) et <code>src/ledger.js</code> (idempotence).</p></div>
-        <div class="proof"><b>Preuve</b><code>AGENTS.md</code> + 2 tests rouges → verts · <code>npm test</code> exit 0</div>
-        <div class="time">45′<small>min</small></div>
+        <div class="badge"><span class="mnum">M2</span><span class="pill" style="--acc:var(--cy);--acc-bg:var(--cy-bg)">NIV 2</span></div>
+        <div><h3>Context Engineering + Bugfix TDD</h3><p>Enrichir <code>AGENTS.md</code> (25–150 lignes), puis test rouge → fix : <code>src/pricing.js</code> (arrondi au centime) et <code>src/ledger.js</code> (idempotence).</p></div>
+        <div class="proof"><b>Preuve</b><code>npm run check:m2</code> · <code>npm test</code> &amp; <code>lint</code> verts</div>
+        <div class="time">30′<small>min</small></div>
       </div>
       <div class="card mission acc-vi reveal d3">
         <div class="badge"><span class="mnum">M3</span><span class="pill" style="--acc:var(--vi);--acc-bg:var(--vi-bg)">NIV 3</span></div>
         <div><h3>Feature + Harness</h3><p><code>GET /api/invoices/export</code> : pagination par curseur, format <code>json|ndjson</code>, validation des paramètres avec erreurs 400 explicites.</p></div>
-        <div class="proof"><b>Preuve</b>Tests de contrat verts · <code>npm run lint</code> exit 0</div>
-        <div class="time">45′<small>min</small></div>
+        <div class="proof"><b>Preuve</b><code>npm run check:m3</code> · contrat JSON/NDJSON &amp; 400 verts</div>
+        <div class="time">30′<small>min</small></div>
       </div>
       <div class="card mission acc-ro reveal d4">
-        <div class="badge"><span class="mnum">M4</span><span class="pill" style="--acc:var(--ro);--acc-bg:var(--ro-bg)">NIV 3</span></div>
+        <div class="badge"><span class="mnum">M4</span><span class="pill" style="--acc:var(--ro);--acc-bg:var(--ro-bg)">NIV 3+</span></div>
         <div><h3>Skill sécurité + <code>/review</code></h3><p>Créer <code>.agents/skills/security-audit/SKILL.md</code>, implémenter <code>src/webhooks.js</code> (<code>timingSafeEqual</code>, anti-replay ±300s), lancer <code>/review</code> et prouver l'isolation tenant (<code>src/auth.js</code> / <code>src/server.js</code>).</p></div>
         <div class="proof"><b>Preuve</b><code>npm run check:m4</code> · signature, replay ±300s, cross-tenant</div>
-        <div class="time">40′<small>min</small></div>
+        <div class="time">25′<small>min</small></div>
       </div>
       <div class="card mission acc-am reveal d5">
         <div class="badge"><span class="mnum">M5</span><span class="pill" style="--acc:var(--am);--acc-bg:var(--am-bg)">NIV 4 · BOSS</span></div>
-        <div><h3>Boss Level : worktrees parallèles + CI</h3><p>Deux worktrees : <code>src/metrics.js</code> + <code>GET /api/metrics</code> (admin) ‖ <code>src/retry-queue.js</code> (backoff + DLQ). Puis <code>codex exec</code> en mode CI.</p></div>
-        <div class="proof"><b>Preuve</b>2 branches mergées sans conflit · <code>codex exec</code> exit 0</div>
-        <div class="time">45′<small>min</small></div>
+        <div><h3>Boss Level : worktrees parallèles + CI</h3><p>Deux worktrees : <code>src/metrics.js</code> + <code>GET /api/metrics</code> (admin) ‖ <code>src/retry-queue.js</code> (backoff + DLQ). Puis revue <code>codex exec</code> read-only.</p></div>
+        <div class="proof"><b>Preuve</b><code>npm run check:m5</code> &amp; <code>npm run check:all</code> + revue <code>codex exec</code></div>
+        <div class="time">25′<small>min</small></div>
       </div>
     </div>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Missions</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ 1:43 → 1:48 · 5 min (puis hands-on ≈ 3 h 20 avec pauses)</p>
+    <p class="n-time">⏱ 0:58 → 1:00 · 2 min (puis hands-on 1:10 → 3:15 · 125 min : 15/30/30/25/25)</p>
     <h4>Message clé</h4>
     <p>La progression des missions reproduit l'échelle de maturité : on commence sans droit d'écriture, on finit en orchestrant deux agents en parallèle. Personne n'est obligé de finir M5 : un M4 propre vaut mieux qu'un M5 bâclé.</p>
     <h4>Pilotage du hands-on</h4>
@@ -1902,7 +1915,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
   </div>
   <footer class="slide-foot"><span>Agentic Dev × Codex<span class="dotsep"></span>Wrap-up</span><span class="slide-num"></span></footer>
   <aside class="notes">
-    <p class="n-time">⏱ Fin de journée · 5 min</p>
+    <p class="n-time">⏱ 3:15 → 3:30 · 15 min (Débrief & Plan 30-60-90j)</p>
     <h4>Message clé</h4>
     <p>On termine sur des habitudes, pas sur des outils. Les outils changeront dans six mois ; spécifier, prouver, relire et capitaliser resteront.</p>
     <h4>Mise en scène</h4>
@@ -1976,6 +1989,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
   var notesOpen = false;
   var overviewOpen = false;
   var overviewBuilt = false;
+  var lastFocusedBeforeOverview = null;
   var toastTimer = null;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -2091,7 +2105,7 @@ Ne modifie jamais un test pour le faire passer.</pre>
       clone.removeAttribute('aria-hidden');
       clone.removeAttribute('aria-label');
       clone.setAttribute('aria-hidden', 'true');
-      var drop = clone.querySelectorAll('.notes');
+      var drop = clone.querySelectorAll('.notes, .copy-btn');
       for (var a = 0; a < drop.length; a++) drop[a].parentNode.removeChild(drop[a]);
       var ids = clone.querySelectorAll('[id]');
       for (var b = 0; b < ids.length; b++) ids[b].removeAttribute('id');
@@ -2126,7 +2140,12 @@ Ne modifie jamais un test pour le faire passer.</pre>
     for (var i = 0; i < items.length; i++) items[i].classList.toggle('current', i === current);
   }
   function toggleOverview(force) {
-    overviewOpen = typeof force === 'boolean' ? force : !overviewOpen;
+    var nextOpen = typeof force === 'boolean' ? force : !overviewOpen;
+    if (nextOpen === overviewOpen) return;
+    if (nextOpen) {
+      lastFocusedBeforeOverview = document.activeElement;
+    }
+    overviewOpen = nextOpen;
     if (overviewOpen && !overviewBuilt) buildOverview();
     root.classList.toggle('overview-open', overviewOpen);
     overview.setAttribute('aria-hidden', overviewOpen ? 'false' : 'true');
@@ -2139,6 +2158,10 @@ Ne modifie jamais un test pour le faire passer.</pre>
         cur.scrollIntoView({ block: 'nearest' });
         cur.focus({ preventScroll: true });
       }
+    } else {
+      var targetFocus = lastFocusedBeforeOverview && document.contains(lastFocusedBeforeOverview) ? lastFocusedBeforeOverview : btnOverview;
+      lastFocusedBeforeOverview = null;
+      if (targetFocus && typeof targetFocus.focus === 'function') targetFocus.focus({ preventScroll: true });
     }
   }
 
@@ -2193,20 +2216,50 @@ Ne modifie jamais un test pour le faire passer.</pre>
       if (ok) resolve(); else reject(new Error('copy failed'));
     });
   }
-  document.addEventListener('click', function (e) {
-    var pre = e.target && e.target.closest ? e.target.closest('pre.code') : null;
+  function copyCodeBlock(pre) {
     if (!pre || pre.closest('.is-thumb')) return;
     var clone = pre.cloneNode(true);
+    var copyBtns = clone.querySelectorAll('.copy-btn');
+    for (var j = 0; j < copyBtns.length; j++) copyBtns[j].parentNode.removeChild(copyBtns[j]);
     var prompts = clone.querySelectorAll('.p');
-    for (var i = 0; i < prompts.length; i++) prompts[i].parentNode.removeChild(prompts[i]);
+    for (var i = 0; i < prompts.length; i++) {
+      if (/^\s*\$\s*$/.test(prompts[i].textContent || '')) {
+        prompts[i].parentNode.removeChild(prompts[i]);
+      }
+    }
     var text = clone.textContent.replace(/\s+$/, '');
     copyText(text).then(function () {
       pre.classList.add('copied');
-      setTimeout(function () { pre.classList.remove('copied'); }, 1200);
+      var btn = pre.querySelector('.copy-btn');
+      if (btn) btn.textContent = 'copié ✓';
+      setTimeout(function () {
+        pre.classList.remove('copied');
+        if (btn) btn.textContent = 'copier ⧉';
+      }, 1200);
       showToast('Copié dans le presse-papiers ✓');
     }, function () {
       showToast('Copie impossible — sélectionnez le texte');
     });
+  }
+  var codeBlocks = stage.querySelectorAll('pre.code');
+  for (var cb = 0; cb < codeBlocks.length; cb++) {
+    (function (pre) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.setAttribute('aria-label', 'Copier le bloc de code');
+      btn.textContent = 'copier ⧉';
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        copyCodeBlock(pre);
+      });
+      pre.appendChild(btn);
+    })(codeBlocks[cb]);
+  }
+  document.addEventListener('click', function (e) {
+    var pre = e.target && e.target.closest ? e.target.closest('pre.code') : null;
+    if (!pre || pre.closest('.is-thumb')) return;
+    copyCodeBlock(pre);
   });
 
   /* ---------- buttons ---------- */
@@ -2233,22 +2286,22 @@ Ne modifie jamais un test pour le faire passer.</pre>
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (t && /^(BUTTON|A)$/.test(t.tagName) && (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) return;
     switch (e.key) {
       case 'ArrowRight':
       case 'PageDown':
-        e.preventDefault(); next(); break;
+        if (!overviewOpen) { e.preventDefault(); next(); } break;
       case ' ':
       case 'Spacebar':
-        e.preventDefault(); if (e.shiftKey) prev(); else next(); break;
+        if (!overviewOpen) { e.preventDefault(); if (e.shiftKey) prev(); else next(); } break;
       case 'ArrowLeft':
       case 'PageUp':
-        e.preventDefault(); prev(); break;
+        if (!overviewOpen) { e.preventDefault(); prev(); } break;
       case 'Home':
-        e.preventDefault(); go(0); break;
+        if (!overviewOpen) { e.preventDefault(); go(0); } break;
       case 'End':
-        e.preventDefault(); go(total - 1); break;
+        if (!overviewOpen) { e.preventDefault(); go(total - 1); } break;
       case 'Enter':
-        if (overviewOpen) { e.preventDefault(); toggleOverview(false); }
         break;
       case 'n': case 'N':
         e.preventDefault(); toggleNotes(); break;
