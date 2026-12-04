@@ -1,6 +1,8 @@
-# 21 skills à partager entre équipes Java, Angular, GitLab et Jira
+# 21 pistes d’inspiration pour créer et partager vos propres skills (Java, Angular, GitLab, Jira)
 
-## 1. Pourquoi les skills changent la culture d’équipe
+> **Intention de ce document :** Ceci n’est **pas** une bibliothèque de skills génériques à installer telle quelle. C’est un déclencheur d’idées pour installer un réflexe d’équipe : **dès que vous repromptez ou réexpliquez une deuxième fois la même galère, capturez votre démarche dans un Skill adapté à vos conventions et partagez-le sur GitLab.** Les 5 exemples dans `docs/skill-blueprints/` servent d’anatomies de départ à adapter à votre contexte, jamais de boîtes noires.
+
+## 1. Pourquoi la culture du skill change une équipe (règle des 2 fois)
 
 En revue de MR, une développeuse demande combien de requêtes Hibernate exécute la nouvelle liste de factures. Le service répond en 20 ms sur les trois lignes du poste local. Elle prépare deux jeux de données, vide le contexte de persistance et compte les requêtes pendant la sérialisation de la réponse. Le coût augmente avec chaque facture. Ce geste mérite de survivre à la revue. La prochaine équipe pourrait le rejouer sur des commandes ou des contrats, avec ses propres données et son propre budget SQL.
 

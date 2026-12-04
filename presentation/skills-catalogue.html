@@ -362,9 +362,9 @@ footer.foot { padding: 40px 0 56px; color: var(--faint); font-size: 13px; }
 <header class="topbar">
   <div class="wrap">
     <a class="back" href="./index.html">← Retour à la présentation</a>
-    <span class="brand"><strong>Catalogue Skills Codex</strong> · Java · Angular · GitLab · Jira</span>
+    <span class="brand"><strong>Idées de Skills Codex</strong> · Java · Angular · GitLab · Jira</span>
     <div class="top-actions">
-      <span class="count-chip" title="Nombre total de skills du catalogue">21 skills</span>
+      <span class="count-chip" title="Nombre de pistes d'inspiration">21 pistes</span>
       <button type="button" class="icon-btn" id="btnTheme" aria-label="Passer en thème clair" title="Thème (T)">
         <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -385,9 +385,9 @@ footer.foot { padding: 40px 0 56px; color: var(--faint); font-size: 13px; }
     <div class="wrap">
       <div class="hero-grid">
       <div>
-      <p class="eyebrow">Skill · Automation · Sharing — Culture d'équipe</p>
-      <h1 id="hero-title">Votre meilleur prompt mérite mieux qu'<span class="hl">un historique de chat</span>.</h1>
-      <p class="lede">Chaque semaine, quelqu'un dans l'équipe résout une galère avec Codex — un N+1 Hibernate, un pipeline rouge, une migration Flyway piégeuse — puis la solution disparaît dans un onglet fermé. Un <strong>skill</strong> transforme cette victoire isolée en procédure versionnée, outillée et vérifiable, invocable par 40 devs avec <code>$nom-du-skill</code>. Voici 21 skills taillés pour notre stack : Java / Spring, Angular, GitLab, Jira. Pas des gadgets — des douleurs qu'on a tous vécues.</p>
+      <p class="eyebrow">Ne plus jamais reprompter la même galère · Culture Builder &amp; Partage</p>
+      <h1 id="hero-title">Fait 2 fois ? <span class="hl">Faites-en un Skill</span>, puis partagez-le.</h1>
+      <p class="lede">Ce n'est <strong>pas</strong> une bibliothèque de skills tout prêts à consommer passivement : c'est un déclencheur d'idées. Chaque semaine, quelqu'un réécrit le même prompt pour traquer un N+1 Hibernate, un pipeline GitLab rouge ou une migration Flyway. Le réflexe d'équipe : dès qu'une tâche ou une revue revient deux fois, capturez <em>votre</em> démarche dans un <strong>Skill maison</strong> adapté à vos conventions et partagez-le sur GitLab. Voici 21 pistes concrètes de ce que <strong>vous</strong> pourriez bâtir.</p>
       </div>
       <figure class="term" aria-label="Exemple d'exécution du skill flyway-safe-migration">
         <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>billing-api · feature/PAY-1432</span></div>
@@ -405,10 +405,10 @@ footer.foot { padding: 40px 0 56px; color: var(--faint); font-size: 13px; }
       </figure>
       </div>
       <div class="stats">
-        <div class="stat"><b>21</b><span>skills prêts à forker</span></div>
-        <div class="stat"><b>5</b><span>domaines de notre stack</span></div>
+        <div class="stat"><b>21</b><span>pistes à adapter chez vous</span></div>
+        <div class="stat"><b>2×</b><span>répété = candidat Skill</span></div>
         <div class="stat"><b>1</b><span>repo GitLab partagé</span></div>
-        <div class="stat"><b>15 min</b><span>de rituel par semaine</span></div>
+        <div class="stat"><b>15 min</b><span>de partage / semaine</span></div>
       </div>
     </div>
   </section>
@@ -479,9 +479,9 @@ footer.foot { padding: 40px 0 56px; color: var(--faint); font-size: 13px; }
   <!-- ============ CATALOGUE ============ -->
   <section class="section" id="catalogue" aria-labelledby="cat-title">
     <div class="wrap">
-      <p class="eyebrow">Le catalogue</p>
-      <h2 id="cat-title">21 skills pour une stack Java · Angular · GitLab · Jira</h2>
-      <p class="lede">Chaque fiche ouvre un blueprint complet : le déclencheur, l'arborescence <code>.agents/skills/&lt;id&gt;/</code>, un <code>SKILL.md</code> copiable tel quel et la commande qui prouve le résultat. Forkez, adaptez à votre module, ouvrez la MR.</p>
+      <p class="eyebrow">21 pistes d'inspiration — pas du prêt-à-porter</p>
+      <h2 id="cat-title">Voici ce que VOUS pourriez bâtir sur Java · Angular · GitLab · Jira</h2>
+      <p class="lede">Ne copiez pas ces exemples à l'aveugle : les meilleurs skills naissent de <strong>vos</strong> vraies galères de sprint. Parcourez ces pistes pour voir l'anatomie d'un bon skill (déclencheur, script déterministe, garde-fou), puis transformez votre propre prompt récurrent en skill maison avec <code>$skill-creator-meta</code>.</p>
 
       <div class="filters" role="search" aria-label="Filtrer les skills">
         <div class="f-row" role="group" aria-label="Catégorie" id="catPills"></div>
@@ -529,7 +529,7 @@ footer.foot { padding: 40px 0 56px; color: var(--faint); font-size: 13px; }
           <ul>
             <li>Codex lit <code>.agents/skills/</code> à la racine du repo et <code>~/.agents/skills/</code> côté poste.</li>
             <li>Un job planifié GitLab synchronise les skills validés dans les repos Java et Angular via MR automatique — jamais de copie manuelle.</li>
-            <li>Démarrer avec 3 Quick Wins : <code>$gitlab-ci-failure-triage</code>, <code>$flyway-safe-migration</code>, <code>$jira-ticket-to-plan</code>.</li>
+            <li>Commencez par 2 ou 3 vraies douleurs de <strong>votre</strong> sprint (ex. pipeline CI capricieux, revue Flyway, affinage Jira) : co-construisez-les en binôme plutôt que d'importer un catalogue tout fait.</li>
           </ul>
         </article>
         <article class="step">
@@ -598,15 +598,16 @@ footer.foot { padding: 40px 0 56px; color: var(--faint); font-size: 13px; }
       <pre class="code" id="dTree"></pre>
     </section>
     <section class="d-sec" aria-labelledby="s3">
-      <h3 id="s3"><span class="num">3</span>Extrait <code>SKILL.md</code> — copiable tel quel</h3>
+      <h3 id="s3"><span class="num">3</span>Exemple d'anatomie <code>SKILL.md</code> — à adapter à VOS conventions</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">Point de départ d'inspiration : remplacez les noms de modules, commandes Maven/Angular et règles par ceux de votre équipe (ou partez de votre dernier prompt gagnant avec <code>$skill-creator-meta</code>).</p>
       <div class="code-head">
         <span class="path" id="dMdPath"></span>
         <button type="button" class="copy-btn" id="dCopy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          Copier le SKILL.md
+          Copier l'exemple comme base
         </button>
       </div>
-      <pre class="code" id="dMd" tabindex="0" aria-label="Contenu du fichier SKILL.md"></pre>
+      <pre class="code" id="dMd" tabindex="0" aria-label="Contenu d'exemple du fichier SKILL.md"></pre>
     </section>
     <section class="d-sec" aria-labelledby="s4">
       <h3 id="s4"><span class="num">4</span>Garde-fous anti-slop &amp; preuve de vérification</h3>
@@ -1628,7 +1629,7 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
       '<p class="pitch">' + s.pitch + '</p>' +
       '<ul class="tools" aria-label="Outils et MCP">' + s.tools.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
       '<p class="guard"><b>Garde-fou ·</b> ' + s.guard + '</p>' +
-      '<button type="button" class="open" data-open="' + s.id + '" aria-haspopup="dialog">Voir le blueprint <code>SKILL.md</code> →</button>';
+      '<button type="button" class="open" data-open="' + s.id + '" aria-haspopup="dialog">Voir comment le bâtir →</button>';
     grid.appendChild(art);
     s._index = norm([s.id, s.title, stripTags(s.pitch), stripTags(s.pain), stripTags(s.trigger), stripTags(s.outcome), s.tools.join(' '), s.tags, CATS[s.cat].label, LEVELS[s.level].label, stripTags(s.guard)].join(' '));
     cardsById[s.id] = art;
@@ -1848,7 +1849,7 @@ description: Transforme une session Codex qui a réussi en skill d'équipe publi
   $('dNext').addEventListener('click', function () { step(1); });
   $('dCopy').addEventListener('click', function () {
     if (!currentId) return;
-    copyText(skillMarkdown(currentId), 'SKILL.md copié — frontmatter YAML intact, prêt pour .agents/skills/' + currentId + '/');
+    copyText(skillMarkdown(currentId), 'Exemple SKILL.md copié — adaptez-le aux conventions de votre repo !');
   });
   $('dCopyCmd').addEventListener('click', function () {
     var s = SKILLS.filter(function (x) { return x.id === currentId; })[0];

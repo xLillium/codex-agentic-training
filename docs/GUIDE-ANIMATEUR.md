@@ -140,10 +140,13 @@ Ne laissez pas l'énergie de la formation retomber le lundi matin. Proposez ce j
 
 ---
 
-## 7. Atelier d'inspiration (10 min) : lancer la culture du Skill (Java · Angular · GitLab · Jira)
+## 7. Atelier d'inspiration (10 min) : de consommateur à créateur de Skills (Java · Angular · GitLab · Jira)
 
-À la fin du débrief (ou juste après la Slide 7), ouvrez la vitrine interactive [presentation/skills-catalogue.html](../presentation/skills-catalogue.html) (et partagez le guide complet [CATALOGUE-SKILLS-JAVA-ANGULAR-GITLAB-JIRA.md](CATALOGUE-SKILLS-JAVA-ANGULAR-GITLAB-JIRA.md) + les 5 blueprints prêts à copier dans [skill-blueprints/](skill-blueprints/)).
+À la fin du débrief (ou juste après la Slide 7), ouvrez [presentation/skills-catalogue.html](../presentation/skills-catalogue.html) (et partagez [CATALOGUE-SKILLS-JAVA-ANGULAR-GITLAB-JIRA.md](CATALOGUE-SKILLS-JAVA-ANGULAR-GITLAB-JIRA.md) + les 5 anatomies d'exemple dans [skill-blueprints/](skill-blueprints/)).
 
-1. **Montrez 2 skills qui parlent immédiatement à la salle** : `$flyway-safe-migration` côté Java/Spring et `$angular-signals-migrator` ou `$rxjs-leak-hunter` côté Angular, puis `$gitlab-ci-failure-triage` et `$jira-ticket-to-plan` en transverse.
-2. **Tour de table éclair (5 min) :** « Quelle tâche pénible de votre sprint actuel mériterait son premier Skill cette semaine ? » — notez les 3 meilleures idées et assignez un binôme volontaire avec le meta-skill `skill-creator-meta`.
-3. **Annoncez le rituel :** un dépôt GitLab partagé `engineering/codex-skills` + 15 min de *Skill of the Week* chaque vendredi pour partager, relire et adopter les meilleurs workflows de l'équipe.
+**Message clé à dire explicitement à la salle :**
+> *« Je ne suis pas là pour vous donner une boîte de skills tout faits à consommer passivement. Ce que je veux, c'est le réflexe : dès que vous vous surprenez à reprompter une deuxième fois la même galère Java, Angular, GitLab ou Jira, vous en faites VOTRE skill avec vos conventions et vous le partagez à l'équipe. »*
+
+1. **Allumez l'étincelle avec 2 pistes concrètes (3 min) :** montrez comment une douleur vécue (ex. une migration Flyway qui verrouille en prod, un `.subscribe()` Angular qui fuit, ou un pipeline GitLab rouge) devient un skill maison avec une commande de preuve — pas un prompt jetable.
+2. **Tour de table « Règle des 2 fois » (5 min) :** « Quelle tâche répétitive de votre dernier sprint avez-vous expliquée ou repromptée ≥ 2 fois ? » — notez les 3 meilleures idées et formez 3 binômes volontaires pour créer le premier vrai skill maison cette semaine (en s'aidant de `$skill-creator-meta`).
+3. **Annoncez le rituel de partage (2 min) :** un dépôt GitLab partagé `engineering/codex-skills` + 15 min de *Skill of the Week* chaque semaine (1 dev, 1 galère vécue, 1 skill créé maison, 1 démo live).
